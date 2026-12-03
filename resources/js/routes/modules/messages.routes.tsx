@@ -7,6 +7,7 @@ const WhatsAppTemplateShowPage = lazy(() => import('@/pages/Messages/WhatsApp/Wh
 const WhatsAppInfoPage = lazy(() => import('@/pages/Messages/WhatsApp/WhatsAppInfoPage/WhatsAppInfoPage'))
 const ChatsPage = lazy(() => import('@/pages/Messages/WhatsApp/ChatsPage/ChatsPage'))
 const EmailPage = lazy(() => import('@/pages/Messages/Email/EmailPage/EmailPage'))
+const SentEmailsPage = lazy(() => import('@/pages/Messages/Email/SentEmailsPage/SentEmailsPage'))
 const PushNotificationPage = lazy(() => import('@/pages/Messages/PushNotification/PushNotificationPage/PushNotificationPage'))
 const CampaignPage = lazy(() => import('@/pages/Messages/Campaign/CampaignPage/CampaignPage'))
 const CampaignShowPage = lazy(() => import('@/pages/Messages/Campaign/CampaignShowPage/CampaignShowPage'))
@@ -23,6 +24,7 @@ export enum RoutesMessages {
   WhatsAppChats = '/messages/whatsapp/chats',
   WhatsAppWebhook = '/messages/whatsapp/webhook',
   Emails = '/messages/emails',
+  SentEmails = '/messages/emails/sent',
   PushNotifications = '/messages/push-notifications',
   Campaigns = '/messages/campaigns',
   CampaignShow = '/messages/campaigns/:id',
@@ -65,6 +67,11 @@ export const messagesRoutes: IRoute[] = [
   {
     path: RoutesMessages.Emails,
     element: <EmailPage />,
+    private: true
+  },
+  {
+    path: RoutesMessages.SentEmails,
+    element: <SentEmailsPage />,
     private: true
   },
   {
