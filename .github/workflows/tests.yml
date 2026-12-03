@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, axolotesource]
 
     steps:
       - name: Checkout code
@@ -26,10 +26,15 @@ jobs:
           tools: composer:v2
           coverage: none
 
-      - name: Setup Node
+      - name: Setup Node & pnpm
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: '22'
+
+      - name: Enable pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10 --activate
 
       - name: Setup Application
         run: composer setup
