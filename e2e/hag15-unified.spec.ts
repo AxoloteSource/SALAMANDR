@@ -9,6 +9,7 @@ const MESSAGES = [
   '/messages/whatsapp-info',
   '/messages/whatsapp/chats',
   '/messages/emails',
+  '/messages/emails/sent',
   '/messages/push-notifications',
   '/messages/campaigns',
   '/messages/campaigns/demo-id',

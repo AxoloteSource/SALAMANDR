@@ -19,6 +19,7 @@ const MESSAGES_ITEMS = [
   '/messages/whatsapp/chats',
   '/messages/whatsapp-info',
   '/messages/emails',
+  '/messages/emails/sent',
   '/messages/push-notifications',
   '/messages/campaigns'
 ]

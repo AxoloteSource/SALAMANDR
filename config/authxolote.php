@@ -205,6 +205,11 @@ return [
                                 'icon' => 'Mail',
                                 'name' => 'email_templates',
                             ],
+                            'salamandr-messages-email-sent' => [
+                                'path' => '/messages/emails/sent',
+                                'icon' => 'Send',
+                                'name' => 'sent_emails',
+                            ],
                         ],
                     ],
                     'salamandr-messages-push-notifications' => [
