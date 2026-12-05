@@ -5,7 +5,7 @@ export const useWhatsAppInfoPage = () => {
 
   const info = data
 
-  const breadCrumblesItems = [{ children: 'whatsapp_templates', to: '/whatsapp-templates' }, { children: 'whatsapp_info' }]
+  const breadCrumblesItems = [{ children: 'whatsapp_templates', to: '/messages/whatsapp-templates' }, { children: 'whatsapp_info' }]
 
   return {
     info,

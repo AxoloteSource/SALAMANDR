@@ -47,7 +47,7 @@ export const useWhatsAppTemplatePage = () => {
     status: (record: IWhatsAppTemplate) =>
       record && <Badge className={statusColors[record.status] ?? 'bg-gray-100 text-gray-800'}>{t(record.status)}</Badge>,
     actions: (data: IWhatsAppTemplate) => (
-      <Button size="icon" variant="outline" onClick={() => navigate(`/whatsapp-templates/${data.id}`)}>
+      <Button size="icon" variant="outline" onClick={() => navigate(`/messages/whatsapp-templates/${data.id}`)} title={t('view')}>
         <Eye />
       </Button>
     )
