@@ -498,5 +498,17 @@
   "token_never_expires": "Never expires",
   "copy_token": "Copy token",
   "token_copied": "Copied",
-  "token_saved": "I have saved the token"
+  "token_saved": "I have saved the token",
+  "email_template_detail": "Email template details",
+  "edit_email_template": "Edit email template",
+  "email_preview": "Preview",
+  "email_preview_unavailable": "Preview not available",
+  "content": "Content",
+  "content_not_editable": "Content is not editable for now.",
+  "view_path": "View path",
+  "no_variables": "No variables",
+  "subject_max_length": "Subject must not exceed 255 characters",
+  "email_template_updated": "Email template updated successfully",
+  "test_email_sent": "Test email sent successfully",
+  "variable_value_required": "Variable value is required"
 }

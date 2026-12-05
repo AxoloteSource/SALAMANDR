@@ -6,7 +6,7 @@ export const useWhatsAppTemplateShowPage = () => {
 
   const { data: template, isLoading } = useServiceShowWhatsAppTemplate(id ?? '')
 
-  const breadCrumblesItems = [{ children: 'whatsapp_templates', to: '/whatsapp-templates' }, { children: template?.name ?? '...' }]
+  const breadCrumblesItems = [{ children: 'whatsapp_templates', to: '/messages/whatsapp-templates' }, { children: template?.name ?? '...' }]
 
   return {
     template,

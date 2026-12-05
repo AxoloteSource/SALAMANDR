@@ -498,5 +498,17 @@
   "token_never_expires": "No expira",
   "copy_token": "Copiar token",
   "token_copied": "Copiado",
-  "token_saved": "Ya guardé el token"
+  "token_saved": "Ya guardé el token",
+  "email_template_detail": "Detalle de plantilla de correo",
+  "edit_email_template": "Editar plantilla de correo",
+  "email_preview": "Vista previa",
+  "email_preview_unavailable": "Vista previa no disponible",
+  "content": "Contenido",
+  "content_not_editable": "El contenido no es editable por ahora.",
+  "view_path": "Ruta de vista",
+  "no_variables": "Sin variables",
+  "subject_max_length": "El asunto no debe exceder 255 caracteres",
+  "email_template_updated": "Plantilla de correo actualizada correctamente",
+  "test_email_sent": "Correo de prueba enviado correctamente",
+  "variable_value_required": "El valor de la variable es obligatorio"
 }

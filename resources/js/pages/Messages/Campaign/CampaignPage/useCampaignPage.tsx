@@ -32,7 +32,7 @@ export const useCampaignPage = () => {
   }
 
   const handleShow = (item: ICampaign) => {
-    navigate(`/campaigns/${item.id}`)
+    navigate(`/messages/campaigns/${item.id}`)
   }
 
   const handleDelete = async (item: ICampaign) => {

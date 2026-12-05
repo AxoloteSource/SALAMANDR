@@ -12,5 +12,7 @@ export interface IEmail {
   view_path: string
   subject: string | null
   variables: IEmailVariable[]
+  preview_html?: string | null
   created_at: string
+  updated_at?: string
 }

@@ -46,7 +46,7 @@ export const useCampaignShowPage = () => {
     </Button>
   )
 
-  const breadCrumblesItems = [{ children: 'campaigns', to: '/campaigns' }, { children: campaign?.name ?? '...' }]
+  const breadCrumblesItems = [{ children: 'campaigns', to: '/messages/campaigns' }, { children: campaign?.name ?? '...' }]
 
   return {
     campaign,
