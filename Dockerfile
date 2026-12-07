@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG BASE_IMAGE=ghcr.io/axolotesource/axolote-php-base:php8.4
+ARG BASE_IMAGE=ghcr.io/axolotesource/laraaxmessages-base:php8.4-slim
 
 # ---------------------------------------------------------------------------
 # 1) Frontend assets (Vite + pnpm)
