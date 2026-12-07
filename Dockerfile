@@ -1,5 +1,7 @@
 # syntax=docker/dockerfile:1
 
+ARG BASE_IMAGE=ghcr.io/axolotesource/axolote-php-base:php8.4
+
 # ---------------------------------------------------------------------------
 # 1) Frontend assets (Vite + pnpm)
 # ---------------------------------------------------------------------------
@@ -12,7 +14,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends git ca-certific
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
-RUN pnpm install --no-frozen-lockfile
+RUN --mount=type=cache,id=pnpm-salamandr,target=/pnpm/store \
+    pnpm install --frozen-lockfile --store-dir=/pnpm/store
 
 COPY resources ./resources
 COPY public ./public
@@ -42,9 +45,7 @@ RUN pnpm build
 # 2) PHP dependencies (Composer, no dev)
 #    GITHUB_TOKEN: PAT con acceso a repos privados de AxoloteSource (solo build).
 # ---------------------------------------------------------------------------
-FROM dunglas/frankenphp:php8.4-trixie AS vendor
-
-RUN install-php-extensions zip
+FROM ${BASE_IMAGE} AS vendor
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
@@ -73,9 +74,7 @@ RUN composer dump-autoload --no-dev --optimize --classmap-authoritative \
 # ---------------------------------------------------------------------------
 # 3) Runtime image (FrankenPHP)
 # ---------------------------------------------------------------------------
-FROM dunglas/frankenphp:php8.4-trixie AS app
-
-RUN install-php-extensions zip
+FROM ${BASE_IMAGE} AS app
 
 WORKDIR /app
 
