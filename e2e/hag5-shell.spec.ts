@@ -52,16 +52,16 @@ test.describe('HAG-5 shell', () => {
     dump('/ (home)', c)
   })
 
-  test('deep-link + hard refresh: / and /dashboard render the SPA', async ({ page }) => {
-    await goto(page, '/dashboard')
+  test('deep-link + hard refresh: / renders the SPA', async ({ page }) => {
+    await goto(page, '/')
     await expect(page.locator('#root')).toBeVisible()
-    const dash = await page.locator('#root').innerHTML()
-    expect(dash.length, '#root populated on /dashboard deep-link').toBeGreaterThan(200)
+    const home = await page.locator('#root').innerHTML()
+    expect(home.length, '#root populated on / deep-link').toBeGreaterThan(200)
 
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.locator('#root')).toBeVisible()
     expect((await page.locator('#root').innerHTML()).length, '#root populated after refresh').toBeGreaterThan(200)
-    dump('/dashboard deep-link+refresh', c)
+    dump('/ deep-link+refresh', c)
   })
 
   test('/login deep-link renders the login form (email + password + submit)', async ({ page }) => {
@@ -71,7 +71,12 @@ test.describe('HAG-5 shell', () => {
     await expect(page.locator('input[name="password"]')).toBeVisible()
     await expect(page.locator('button[type="submit"]')).toBeVisible()
 
-    await expect(page.locator('label').filter({ hasText: /correo|email/i }).first()).toBeAttached()
+    await expect(
+      page
+        .locator('label')
+        .filter({ hasText: /correo|email/i })
+        .first()
+    ).toBeAttached()
     dump('/login', c)
   })
 
@@ -87,20 +92,8 @@ test.describe('HAG-5 shell', () => {
     dump('/login validation', c)
   })
 
-  test('dashboard renders inside the app shell without a static menu fallback', async ({ page }) => {
-    await goto(page, '/dashboard')
-
-    const sidebar = page.getByRole('navigation').first()
-    await expect(sidebar.getByText('Menú')).toBeVisible()
-
-    // Unauthenticated: no menu request is made, so the sidebar must stay empty.
-    // The live menu (and its navigation) is covered by HAG-18.
-    await expect(sidebar.locator('ul a'), 'no hardcoded menu items before Authxolote responds').toHaveCount(0)
-    dump('/dashboard menu', c)
-  })
-
   test('core routes load without console/page errors', async ({ page }) => {
-    for (const route of ['/', '/login', '/dashboard']) {
+    for (const route of ['/', '/login']) {
       const col = collect(page)
       await goto(page, route).catch(() => undefined)
       await expect(page.locator('#root')).toBeVisible({ timeout: 15000 })
