@@ -11,7 +11,7 @@
 de Laravel + React (sin Inertia) que aloja los frontends de tres servicios tras
 un solo shell: una sesión/auth, un tema y un menú lateral.
 
-- Shell estilo Rewards — `/`, `/dashboard`
+- Shell estilo Rewards — `/`
 - **Authxolote** — `/auth/*` (usuarios, listas de usuarios, aplicaciones, catálogos, menús, UI kit)
 - **LaraAxMessages** — `/messages/*` (plantillas/info/chats de WhatsApp, email, notificaciones push, campañas, UI kit)
 - Bandeja de entrada **inbound** de WhatsApp — `/messages/whatsapp/chats` (solo lectura por ahora)

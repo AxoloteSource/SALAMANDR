@@ -11,7 +11,7 @@
 SPA (no Inertia) that hosts the frontends of three services behind one shell,
 one auth/session, one theme and one sidebar menu.
 
-- Rewards-style shell — `/`, `/dashboard`
+- Rewards-style shell — `/`
 - **Authxolote** — `/auth/*` (users, user lists, applications, catalogs, menus, UI kit)
 - **LaraAxMessages** — `/messages/*` (WhatsApp templates/info/chats, email, push notifications, campaigns, UI kit)
 - WhatsApp **inbound inbox** — `/messages/whatsapp/chats` (view-only for now)
