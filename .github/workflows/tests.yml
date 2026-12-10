@@ -36,6 +36,8 @@ jobs:
           corepack prepare pnpm@10 --activate
 
       - name: Setup Application
+        env:
+          COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}}'
         run: php /usr/bin/composer setup
 
       - name: Run CI Checks

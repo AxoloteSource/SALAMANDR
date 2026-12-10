@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "build": "vite build",
     "dev": "vite",
     "build:ssr": "vite build && vite build --ssr",

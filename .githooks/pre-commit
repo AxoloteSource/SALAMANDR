@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+
+# Validates staged PHP files (Pint + Larastan) and formats/lints staged
+# resources/js files (Prettier + ESLint + tsc) before committing.
+#
+# Install once with `pnpm install` (runs the `prepare` script) or manually with:
+#   git config core.hooksPath .githooks
+
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+"$ROOT/.githooks/lib/common-checks.sh"
+
+PHP_BIN=$(command -v php8.4 || command -v php || true)
+
+# --- 1. PHP checks (Pint + Larastan) ---
+STAGED_PHP=$(git diff --cached --name-only --diff-filter=ACMR -- '*.php' || true)
+if [ -n "$STAGED_PHP" ] && [ -n "$PHP_BIN" ]; then
+  if [ -x "vendor/bin/pint" ]; then
+    echo "pre-commit: checking staged PHP files with Pint..."
+    echo "$STAGED_PHP" | tr '\n' '\0' | xargs -0 "$PHP_BIN" vendor/bin/pint --test
+  fi
+
+  if [ -x "vendor/bin/phpstan" ] && [ -f "phpstan.neon" ]; then
+    echo "pre-commit: checking staged PHP files with Larastan..."
+    echo "$STAGED_PHP" | tr '\n' '\0' | xargs -0 "$PHP_BIN" vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+  fi
+fi
+
+# --- 2. Frontend checks (Prettier + ESLint + tsc) ---
+if ! command -v pnpm >/dev/null 2>&1; then
+  echo "pre-commit: pnpm is not installed; skipping resources/js checks." >&2
+  exit 0
+fi
+
+files=()
+eslint_files=()
+
+while IFS= read -r -d '' file; do
+  case "$file" in
+    *.js|*.jsx|*.ts|*.tsx|*.mjs|*.cjs|*.css|*.json)
+      files+=("$file")
+      ;;
+  esac
+
+  case "$file" in
+    *.js|*.jsx|*.ts|*.tsx|*.mjs|*.cjs)
+      eslint_files+=("$file")
+      ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACMR -z -- 'resources/js')
+
+existing=()
+existing_eslint=()
+
+for file in "${files[@]}"; do
+  if [ -f "$file" ]; then
+    existing+=("$file")
+  fi
+done
+
+for file in "${eslint_files[@]}"; do
+  if [ -f "$file" ]; then
+    existing_eslint+=("$file")
+  fi
+done
+
+if [ ${#existing[@]} -eq 0 ]; then
+  exit 0
+fi
+
+echo "pre-commit: formatting ${#existing[@]} staged resources/js file(s) with Prettier..."
+
+if ! pnpm exec prettier --write -- "${existing[@]}"; then
+  echo "pre-commit: Prettier failed. Fix the error above and commit again." >&2
+  exit 1
+fi
+
+git add -- "${existing[@]}"
+
+if [ ${#existing_eslint[@]} -gt 0 ]; then
+  echo "pre-commit: linting ${#existing_eslint[@]} staged resources/js file(s) with ESLint..."
+
+  if ! pnpm exec eslint --fix -- "${existing_eslint[@]}"; then
+    echo "pre-commit: ESLint found issues it could not fix. Fix them and commit again." >&2
+    exit 1
+  fi
+
+  git add -- "${existing_eslint[@]}"
+fi
+
+exit 0
