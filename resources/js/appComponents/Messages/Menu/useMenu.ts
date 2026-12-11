@@ -34,10 +34,18 @@ export const useMenu = () => {
     }
   ]
 
+  const smsSubMenu: ISubItem[] = [
+    {
+      path: RoutesMessages.SmsDevices,
+      name: t('sms_devices')
+    }
+  ]
+
   return {
     t,
     whatsAppSubMenu,
     emailSubMenu,
-    pushSubMenu
+    pushSubMenu,
+    smsSubMenu
   }
 }

@@ -222,6 +222,17 @@ return [
                             ],
                         ],
                     ],
+                    'salamandr-messages-sms' => [
+                        'icon' => 'Smartphone',
+                        'name' => 'sms',
+                        'menu_items' => [
+                            'salamandr-messages-sms-devices' => [
+                                'path' => '/messages/sms/devices',
+                                'icon' => 'Smartphone',
+                                'name' => 'sms_devices',
+                            ],
+                        ],
+                    ],
                     'salamandr-messages-campaigns' => [
                         'path' => '/messages/campaigns',
                         'icon' => 'Megaphone',

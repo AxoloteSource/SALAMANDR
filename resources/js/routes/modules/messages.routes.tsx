@@ -15,6 +15,7 @@ const UIPage = lazy(() => import('@/pages/Messages/UIPage/UIPage'))
 const WebhookPage = lazy(() => import('@/pages/Messages/WhatsApp/WebhookPage/WebhookPage'))
 const DriverPage = lazy(() => import('@/pages/Messages/Config/DriverPage/DriverPage'))
 const ProviderPage = lazy(() => import('@/pages/Messages/Config/ProviderPage/ProviderPage'))
+const SmsDevicesPage = lazy(() => import('@/pages/Messages/Sms/SmsDevicesPage/SmsDevicesPage'))
 
 export enum RoutesMessages {
   Home = '/messages',
@@ -30,6 +31,7 @@ export enum RoutesMessages {
   CampaignShow = '/messages/campaigns/:id',
   ConfigDrivers = '/messages/config/drivers',
   ConfigProviders = '/messages/config/providers',
+  SmsDevices = '/messages/sms/devices',
   UI = '/messages/ui'
 }
 
@@ -97,6 +99,11 @@ export const messagesRoutes: IRoute[] = [
   {
     path: RoutesMessages.ConfigProviders,
     element: <ProviderPage />,
+    private: true
+  },
+  {
+    path: RoutesMessages.SmsDevices,
+    element: <SmsDevicesPage />,
     private: true
   },
   {
