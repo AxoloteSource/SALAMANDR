@@ -36,6 +36,10 @@ export const useMenu = () => {
 
   const smsSubMenu: ISubItem[] = [
     {
+      path: RoutesMessages.SmsSend,
+      name: t('sms_send')
+    },
+    {
       path: RoutesMessages.SmsDevices,
       name: t('sms_devices')
     }
