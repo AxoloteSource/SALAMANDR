@@ -294,6 +294,27 @@ test('Issue #13: refetches Processing -> Send -> Delivered and stops polling at 
   await expect.poll(() => state.detailCalls, { message: 'manual refresh must query again' }).toBeGreaterThan(callsAtTerminal)
 })
 
+test('Issue #13: pause stops automatic refresh and resume restarts it', async ({ page }) => {
+  await authenticate(page)
+  const state = await mockMessages(page, {
+    detail: (route) => fulfillJson(route, envelope(processingDetail))
+  })
+
+  await page.goto('/messages/sms/sent/501', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByText('Procesando').first()).toBeVisible({ timeout: 15000 })
+
+  await page.getByRole('button', { name: 'Pausar actualización' }).click()
+  await expect(page.getByText('Actualización automática en pausa')).toBeVisible()
+
+  await page.waitForTimeout(500)
+  const callsAtPause = state.detailCalls
+  await page.waitForTimeout(6000)
+  expect(state.detailCalls, 'paused polling must not fetch').toBe(callsAtPause)
+
+  await page.getByRole('button', { name: 'Reanudar actualización' }).click()
+  await expect.poll(() => state.detailCalls, { timeout: 8000, message: 'resumed polling must fetch again' }).toBeGreaterThan(callsAtPause)
+})
+
 test('Issue #13: shows synchronous fallback attempts with the historical devices', async ({ page }) => {
   await authenticate(page)
   const fallbackDetail = messageDetail({

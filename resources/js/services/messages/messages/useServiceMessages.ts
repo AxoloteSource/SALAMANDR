@@ -60,6 +60,8 @@ interface IShowMessageOptions {
   refetchInterval?: IUseGetProps['refetchInterval']
 }
 
+export const messageShowQueryKey = (id: string | number) => [`${url}/${id}`, {}]
+
 export const useServiceShowMessage = (id: string | number, options: IShowMessageOptions = {}) => {
   return useGET<IMessageDetail>({
     url: `${url}/${id}`,

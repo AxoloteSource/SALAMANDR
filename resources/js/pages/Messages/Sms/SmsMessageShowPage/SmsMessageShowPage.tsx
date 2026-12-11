@@ -2,9 +2,10 @@ import { RoutesMessages } from '@/routes/modules/messages.routes'
 import Alert from '@axolotesource/ui/components/Alert/Alert'
 import Button from '@axolotesource/ui/components/Buttons/Button'
 import { ButtonTypeEnum } from '@axolotesource/ui/components/Buttons/enums/buttonType.enum'
+import { ButtonVariantEnum } from '@axolotesource/ui/components/Buttons/enums/buttonVariant.enum'
 import Card from '@axolotesource/ui/components/Card/Card'
 import { Page } from '@axolotesource/ui/components/Page/Page'
-import { RefreshCw } from 'lucide-react'
+import { Pause, Play, RefreshCw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { SmsStatusBadge } from '../shared/SmsStatusBadge'
@@ -30,7 +31,9 @@ const SmsMessageShowPage = () => {
     errorTitle,
     errorMessage,
     refresh,
-    pollingActive,
+    isPaused,
+    togglePause,
+    isTerminal,
     duplicateRisk,
     showUnknownWarning
   } = useSmsMessageShowPage()
@@ -38,10 +41,18 @@ const SmsMessageShowPage = () => {
   const breadcrumbs = [{ children: t('sms') }, { children: t('sms_sent'), to: RoutesMessages.SmsSent }, { children: id ? `#${id}` : '...' }]
 
   const refreshButton = (
-    <Button type={ButtonTypeEnum.Button} onClick={refresh} loading={isFetching} disabled={isFetching}>
-      <RefreshCw className={`mr-2 h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
-      {t('refresh')}
-    </Button>
+    <div className="flex flex-wrap items-center gap-2">
+      {!isTerminal && (
+        <Button type={ButtonTypeEnum.Button} variant={ButtonVariantEnum.Outline} onClick={togglePause}>
+          {isPaused ? <Play className="mr-2 h-4 w-4" /> : <Pause className="mr-2 h-4 w-4" />}
+          {isPaused ? t('sms_resume_auto_refresh') : t('sms_pause_auto_refresh')}
+        </Button>
+      )}
+      <Button type={ButtonTypeEnum.Button} onClick={refresh} loading={isFetching} disabled={isFetching}>
+        <RefreshCw className={`mr-2 h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
+        {t('refresh')}
+      </Button>
+    </div>
   )
 
   if (!hasId) {
@@ -96,7 +107,7 @@ const SmsMessageShowPage = () => {
       <div className="space-y-4">
         <Alert type={statusAlertType[statusKey]} title={t('sms_detail_delivery_title')}>
           <p>{t(`sms_detail_status_help_${statusKey}`)}</p>
-          {pollingActive && <p className="mt-2 text-xs">{t('sms_detail_polling_active')}</p>}
+          {!isTerminal && <p className="mt-2 text-xs">{isPaused ? t('sms_detail_polling_paused') : t('sms_detail_polling_active')}</p>}
         </Alert>
 
         {duplicateRisk && (

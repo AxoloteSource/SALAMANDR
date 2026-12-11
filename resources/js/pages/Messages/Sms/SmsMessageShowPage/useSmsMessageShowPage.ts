@@ -1,7 +1,8 @@
 import { IMessageDetail } from '@/services/messages/interfaces/IMessage'
 import { ISmsMessageAttempt } from '@/services/messages/interfaces/ISmsMessageAttempt'
-import { useServiceShowMessage } from '@/services/messages/messages/useServiceMessages'
-import { useCallback } from 'react'
+import { messageShowQueryKey, useServiceShowMessage } from '@/services/messages/messages/useServiceMessages'
+import { useQueryClient } from '@tanstack/react-query'
+import { useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 import {
@@ -46,15 +47,27 @@ const resolveErrorKind = (error: unknown): SmsDetailErrorKind => {
 
 export const useSmsMessageShowPage = () => {
   const { t } = useTranslation()
+  const queryClient = useQueryClient()
   const { id } = useParams<{ id: string }>()
   const hasId = Boolean(id)
+  const [isPaused, setIsPaused] = useState(false)
+  const pollWindowStart = useRef(0)
 
   const { data, isLoading, isFetching, isError, error, refetch } = useServiceShowMessage(id ?? '', {
     enabled: hasId,
     refetchInterval: (query) => {
+      if (isPaused) {
+        return false
+      }
+
       const message = query.state.data as IMessageDetail | undefined
 
-      if (!message || query.state.status === 'error' || isTerminalMessageStatus(message) || query.state.dataUpdateCount >= MAX_POLLS) {
+      if (
+        !message ||
+        query.state.status === 'error' ||
+        isTerminalMessageStatus(message) ||
+        query.state.dataUpdateCount - pollWindowStart.current >= MAX_POLLS
+      ) {
         return false
       }
 
@@ -65,6 +78,15 @@ export const useSmsMessageShowPage = () => {
   const refresh = useCallback(() => {
     void refetch()
   }, [refetch])
+
+  const togglePause = useCallback(() => {
+    if (isPaused && id) {
+      const queryState = queryClient.getQueryState(messageShowQueryKey(id))
+      pollWindowStart.current = queryState?.dataUpdateCount ?? 0
+    }
+
+    setIsPaused((paused) => !paused)
+  }, [id, isPaused, queryClient])
 
   const attempts: ISmsMessageAttempt[] = [...(data?.sms_attempts ?? data?.smsAttempts ?? [])].sort(
     (first, second) => first.sequence - second.sequence
@@ -103,7 +125,9 @@ export const useSmsMessageShowPage = () => {
     errorTitle: errorKind ? t(`sms_detail_error_${errorKind}_title`) : null,
     errorMessage: errorKind ? t(`sms_detail_error_${errorKind}_help`) : null,
     refresh,
-    pollingActive: Boolean(data) && !isTerminal && !isError,
+    isPaused,
+    togglePause,
+    isTerminal,
     duplicateRisk,
     showUnknownWarning
   }
