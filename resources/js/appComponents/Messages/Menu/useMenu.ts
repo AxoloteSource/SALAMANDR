@@ -40,6 +40,10 @@ export const useMenu = () => {
       name: t('sms_send')
     },
     {
+      path: RoutesMessages.SmsSent,
+      name: t('sms_sent')
+    },
+    {
       path: RoutesMessages.SmsDevices,
       name: t('sms_devices')
     }

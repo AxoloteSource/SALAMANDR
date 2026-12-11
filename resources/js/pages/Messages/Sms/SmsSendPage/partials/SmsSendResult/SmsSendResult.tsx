@@ -1,4 +1,4 @@
-import { RoutesMessages } from '@/routes/modules/messages.routes'
+import { RoutesMessages, smsSentShowPath } from '@/routes/modules/messages.routes'
 import { SmsMessageStatus } from '@/services/messages/sms/interfaces/ISmsSendMessage'
 import Alert from '@axolotesource/ui/components/Alert/Alert'
 import { useTranslation } from 'react-i18next'
@@ -89,6 +89,12 @@ export const SmsSendResult = ({ result }: Props) => {
       {result.kind === 'failed' && (
         <Link className="mt-3 inline-block font-medium underline" to={RoutesMessages.SmsDevices}>
           {t('review_sms_devices')}
+        </Link>
+      )}
+
+      {result.messageId !== null && (
+        <Link className="mt-3 inline-block font-medium underline" to={smsSentShowPath(result.messageId)}>
+          {t('sms_view_delivery_history')}
         </Link>
       )}
     </Alert>
