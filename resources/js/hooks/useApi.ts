@@ -1,5 +1,5 @@
 import { ApisEnum } from '@/configs/apisEnum'
-import { IAxiosPostProps, IAxiosProps, IUseDELETEProps, IUseGetProps, IUsePOSTProps, IUsePUTProps } from '@/interfaces/IAxiosProps'
+import { IAxiosPostProps, IAxiosProps, IUseDELETEProps, IUseGetProps, IUsePATCHProps, IUsePOSTProps, IUsePUTProps } from '@/interfaces/IAxiosProps'
 import { useInfiniteQuery, UseInfiniteQueryResult, useMutation, UseMutationResult, useQuery, UseQueryResult } from '@tanstack/react-query'
 import { AxiosInstance, AxiosResponse } from 'axios'
 import { useAxios } from './useAxios'
@@ -76,6 +76,16 @@ export const axiosPUT = <Data, Paras>(axios: AxiosInstance, { url, data, params,
   })
 }
 
+export const axiosPATCH = <Data, Params>(
+  axios: AxiosInstance,
+  { url, data, params, headers = {}, customHost = host }: IAxiosPostProps<Data, Params>
+) => {
+  return axios.patch(`${customHost}${url}`, data, {
+    params,
+    headers
+  })
+}
+
 export const axiosDELETE = <Data = unknown>(
   axios: AxiosInstance,
   { url, data, customHost = host }: { url: string; data?: Data; customHost?: ApisEnum },
@@ -125,6 +135,24 @@ export function usePUT<Response>({
 
   return useMutation({
     mutationFn: (data) => axiosPUT(axiosApi, { url, data, headers, customHost }),
+    onSuccess,
+    onError
+  })
+}
+
+export function usePATCH<Response>({
+  url,
+  isFile = false,
+  onSuccess = () => {},
+  onError = () => {},
+  customHost
+}: IUsePATCHProps): UseMutationResult<AxiosResponse<Response>> {
+  let headers = {}
+  if (isFile) headers = headersImage
+  const { axiosApi } = useAxios()
+
+  return useMutation({
+    mutationFn: (data) => axiosPATCH(axiosApi, { url, data, headers, customHost }),
     onSuccess,
     onError
   })

@@ -52,6 +52,14 @@ export interface IUsePUTProps {
   customHost?: ApisEnum
 }
 
+export interface IUsePATCHProps {
+  url: string
+  onSuccess?: () => void
+  onError?: () => void
+  isFile?: boolean
+  customHost?: ApisEnum
+}
+
 export interface IUseDELETEProps {
   url: string
   onSuccess?: () => void
