@@ -282,6 +282,7 @@ test('Issue #13: refetches Processing -> Send -> Delivered and stops polling at 
   await page.goto('/messages/sms/sent/501', { waitUntil: 'domcontentloaded' })
 
   await expect(page.getByText('Procesando').first()).toBeVisible({ timeout: 15000 })
+  await page.getByRole('button', { name: 'Reanudar actualización' }).click()
   await expect(page.getByText('Aceptado (sin confirmar entrega)').first()).toBeVisible({ timeout: 12000 })
   await expect(page.getByText('Entregado').first()).toBeVisible({ timeout: 12000 })
   await expect(page.getByText('El backend confirmó la entrega al destinatario.')).toBeVisible()
@@ -294,7 +295,7 @@ test('Issue #13: refetches Processing -> Send -> Delivered and stops polling at 
   await expect.poll(() => state.detailCalls, { message: 'manual refresh must query again' }).toBeGreaterThan(callsAtTerminal)
 })
 
-test('Issue #13: pause stops automatic refresh and resume restarts it', async ({ page }) => {
+test('Issue #13: automatic refresh starts paused, resumes and pauses again', async ({ page }) => {
   await authenticate(page)
   const state = await mockMessages(page, {
     detail: (route) => fulfillJson(route, envelope(processingDetail))
@@ -302,17 +303,20 @@ test('Issue #13: pause stops automatic refresh and resume restarts it', async ({
 
   await page.goto('/messages/sms/sent/501', { waitUntil: 'domcontentloaded' })
   await expect(page.getByText('Procesando').first()).toBeVisible({ timeout: 15000 })
-
-  await page.getByRole('button', { name: 'Pausar actualización' }).click()
   await expect(page.getByText('Actualización automática en pausa')).toBeVisible()
 
+  const callsAtLoad = state.detailCalls
+  await page.waitForTimeout(6000)
+  expect(state.detailCalls, 'polling must be paused by default').toBe(callsAtLoad)
+
+  await page.getByRole('button', { name: 'Reanudar actualización' }).click()
+  await expect.poll(() => state.detailCalls, { timeout: 8000, message: 'resumed polling must fetch again' }).toBeGreaterThan(callsAtLoad)
+
+  await page.getByRole('button', { name: 'Pausar actualización' }).click()
   await page.waitForTimeout(500)
   const callsAtPause = state.detailCalls
   await page.waitForTimeout(6000)
   expect(state.detailCalls, 'paused polling must not fetch').toBe(callsAtPause)
-
-  await page.getByRole('button', { name: 'Reanudar actualización' }).click()
-  await expect.poll(() => state.detailCalls, { timeout: 8000, message: 'resumed polling must fetch again' }).toBeGreaterThan(callsAtPause)
 })
 
 test('Issue #13: shows synchronous fallback attempts with the historical devices', async ({ page }) => {

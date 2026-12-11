@@ -50,7 +50,7 @@ export const useSmsMessageShowPage = () => {
   const queryClient = useQueryClient()
   const { id } = useParams<{ id: string }>()
   const hasId = Boolean(id)
-  const [isPaused, setIsPaused] = useState(false)
+  const [isPaused, setIsPaused] = useState(true)
   const pollWindowStart = useRef(0)
 
   const { data, isLoading, isFetching, isError, error, refetch } = useServiceShowMessage(id ?? '', {
