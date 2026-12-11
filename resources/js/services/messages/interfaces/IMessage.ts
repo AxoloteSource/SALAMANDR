@@ -1,3 +1,6 @@
+import { IMessageHistory } from './IMessageHistory'
+import { ISmsMessageAttempt } from './ISmsMessageAttempt'
+
 export interface IMessage {
   id: number
   channel_id: number | null
@@ -14,4 +17,14 @@ export interface IMessage {
   attempts: number
   created_at: string
   updated_at: string
+}
+
+export interface IMessageDetail extends IMessage {
+  details?: Record<string, unknown> | null
+  params?: unknown
+  histories?: IMessageHistory[] | null
+  sms_batch_id?: string | null
+  smsBatchId?: string | null
+  sms_attempts?: ISmsMessageAttempt[] | null
+  smsAttempts?: ISmsMessageAttempt[] | null
 }

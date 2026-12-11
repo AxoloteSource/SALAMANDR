@@ -106,7 +106,8 @@ export function useGET<Response>({
   headers = {},
   enabled = true,
   responseType = 'json',
-  customHost
+  customHost,
+  refetchInterval = false
 }: IUseGetProps): UseQueryResult<Response> {
   const { axiosApi } = useAxios()
 
@@ -118,6 +119,7 @@ export function useGET<Response>({
     },
     retry: false,
     enabled,
+    refetchInterval,
     refetchOnWindowFocus: false
   })
 }
