@@ -226,6 +226,11 @@ return [
                         'icon' => 'Smartphone',
                         'name' => 'sms',
                         'menu_items' => [
+                            'salamandr-messages-sms-send' => [
+                                'path' => '/messages/sms/send',
+                                'icon' => 'Send',
+                                'name' => 'sms_send',
+                            ],
                             'salamandr-messages-sms-devices' => [
                                 'path' => '/messages/sms/devices',
                                 'icon' => 'Smartphone',
