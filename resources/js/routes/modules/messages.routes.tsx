@@ -17,6 +17,8 @@ const DriverPage = lazy(() => import('@/pages/Messages/Config/DriverPage/DriverP
 const ProviderPage = lazy(() => import('@/pages/Messages/Config/ProviderPage/ProviderPage'))
 const SmsDevicesPage = lazy(() => import('@/pages/Messages/Sms/SmsDevicesPage/SmsDevicesPage'))
 const SmsSendPage = lazy(() => import('@/pages/Messages/Sms/SmsSendPage/SmsSendPage'))
+const SmsSentPage = lazy(() => import('@/pages/Messages/Sms/SmsSentPage/SmsSentPage'))
+const SmsMessageShowPage = lazy(() => import('@/pages/Messages/Sms/SmsMessageShowPage/SmsMessageShowPage'))
 
 export enum RoutesMessages {
   Home = '/messages',
@@ -34,8 +36,12 @@ export enum RoutesMessages {
   ConfigProviders = '/messages/config/providers',
   SmsSend = '/messages/sms/send',
   SmsDevices = '/messages/sms/devices',
+  SmsSent = '/messages/sms/sent',
+  SmsSentShow = '/messages/sms/sent/:id',
   UI = '/messages/ui'
 }
+
+export const smsSentShowPath = (id: number | string): string => RoutesMessages.SmsSentShow.replace(':id', String(id))
 
 export const messagesRoutes: IRoute[] = [
   {
@@ -111,6 +117,16 @@ export const messagesRoutes: IRoute[] = [
   {
     path: RoutesMessages.SmsDevices,
     element: <SmsDevicesPage />,
+    private: true
+  },
+  {
+    path: RoutesMessages.SmsSent,
+    element: <SmsSentPage />,
+    private: true
+  },
+  {
+    path: RoutesMessages.SmsSentShow,
+    element: <SmsMessageShowPage />,
     private: true
   },
   {

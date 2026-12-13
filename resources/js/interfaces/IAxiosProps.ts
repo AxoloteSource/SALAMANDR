@@ -27,6 +27,7 @@ export interface IUseGetProps {
   headers?: AxiosRequestConfig['headers']
   responseType?: AxiosRequestConfig['responseType']
   customHost?: ApisEnum
+  refetchInterval?: number | false | ((query: { state: { data?: unknown; dataUpdateCount: number; status: string } }) => number | false | undefined)
 }
 
 export interface IUseGETMutation {
